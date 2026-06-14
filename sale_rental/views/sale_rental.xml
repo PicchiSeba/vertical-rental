@@ -51,7 +51,7 @@
                 <notebook>
                     <page name="extensions" string="Rental Extensions">
                         <field name="extension_order_line_ids" nolabel="1">
-                            <tree>
+                            <list>
                                 <field name="order_id" />
                                 <field name="order_partner_id" />
                                 <field name="name" />
@@ -65,7 +65,7 @@
                                     />
                                 <field name="price_subtotal" sum="Total" />
                                 <field name="state" />
-                            </tree>
+                            </list>
                         </field>
                     </page>
                     <page name="sell" string="Sell Rented Product">
@@ -83,11 +83,11 @@
     </field>
 </record>
 
-<record id="sale_rental_tree" model="ir.ui.view">
-    <field name="name">sale.rental.tree</field>
+<record id="sale_rental_list" model="ir.ui.view">
+    <field name="name">sale.rental.list</field>
     <field name="model">sale.rental</field>
     <field name="arch" type="xml">
-        <tree create="false" edit="false">
+        <list create="false" edit="false">
             <field name="start_order_id" optional="show" />
             <field name="partner_id" />
             <field name="rented_product_id" />
@@ -111,7 +111,7 @@
                     decoration-muted="state == 'cancel'"
                     decoration-danger="state == 'sold'"
                 />
-        </tree>
+        </list>
     </field>
 </record>
 
@@ -209,7 +209,7 @@
 <record id="sale_rental_action" model="ir.actions.act_window">
     <field name="name">Rentals</field>
     <field name="res_model">sale.rental</field>
-    <field name="view_mode">tree,form,calendar,graph,pivot</field>
+    <field name="view_mode">list,form,calendar,graph,pivot</field>
 </record>
 
 <menuitem
