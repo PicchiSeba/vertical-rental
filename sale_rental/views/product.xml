@@ -17,10 +17,7 @@
                     string="Rental"
                     invisible="type != 'service'"
                 />
-                <field
-                    name="rented_product_id"
-                    invisible="type != 'service'"
-                />
+                <field name="rented_product_id" invisible="type != 'service'" />
                 <label
                     for="rental_service_ids"
                     string="Rental Services"
@@ -65,7 +62,7 @@
                     nolabel="1"
                     invisible="rental_service_tmpl_ids == []"
                 />
-                 <button
+                <button
                     type="action"
                     name="%(sale_rental.create_rental_product_action)d"
                     string="Create Rental Service"
